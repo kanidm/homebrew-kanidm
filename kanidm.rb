@@ -1,9 +1,9 @@
 class Kanidm < Formula
   desc "Kanidm CLI"
-  version "v1.12.2"
+  version "v1.12.3"
   homepage "https://kanidm.com"
   url "https://github.com/kanidm/kanidm/archive/refs/tags/#{version}.tar.gz"
-  sha256 "4ed023d39ddf304cd24d829cd6c5b90689d8e50428a043c8033fc75e813a5b47"
+  sha256 "0f52dd527e24f3b694b44d0c3bb99fd41e6362348ce0c6d04cd373e669e2c263"
   license "Mozilla Public License 2.0"
   head "https://github.com/kanidm/kanidm.git", branch: "master"
 
