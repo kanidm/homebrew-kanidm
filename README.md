@@ -21,6 +21,8 @@ brew install kanidm
 Pull requests build and test the checked-out formula from source on Ubuntu and
 Apple Silicon macOS. On Linux, the formula uses Homebrew's `systemd` package
 for libudev. The **Install Kanidm (Homebrew)** check requires both builds.
+The **Homebrew spec update checker** also runs on pull requests, without
+release credentials or any writes to GitHub.
 
 The scheduled updater runs with the checked-in uv lockfile and opens or updates
 one release PR. It automatically requests squash auto-merge once the release PR
