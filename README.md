@@ -23,8 +23,8 @@ Apple Silicon macOS. On Linux, the formula uses Homebrew's `systemd` package
 for libudev. The **Install Kanidm (Homebrew)** check requires both builds.
 
 The scheduled updater runs with the checked-in uv lockfile and opens or updates
-one release PR. Auto-merge is off by default. Before setting the repository
-variable `RELEASE_AUTOMERGE_ENABLED=true`:
+one release PR. It automatically requests squash auto-merge once the release PR
+has the required checks configured. Repository setup:
 
 1. Enable squash merging and auto-merge in the repository settings.
 2. Require **Install Kanidm (Homebrew)** and **dependency-review** on the

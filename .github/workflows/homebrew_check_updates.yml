@@ -53,7 +53,7 @@ jobs:
           title: Update Kanidm formula
           body: Update the Kanidm CLI formula to the latest stable release.
       - name: Enable auto-merge
-        if: vars.RELEASE_AUTOMERGE_ENABLED == 'true' && steps.release-pr.outputs.pull-request-number != ''
+        if: steps.release-pr.outputs.pull-request-number != ''
         env:
           GH_TOKEN: ${{ steps.release-token.outputs.token }}
           PR_NUMBER: ${{ steps.release-pr.outputs.pull-request-number }}
