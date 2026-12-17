@@ -28,7 +28,7 @@ jobs:
       - name: Check the upstream release
         id: update
         run: |
-          uv run ./homebrew_check_latest_release.py
+          uv run --locked homebrew_check_latest_release.py
           if ! git diff --quiet -- kanidm.rb; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
@@ -38,7 +38,7 @@ jobs:
         # v3: use an installation token so ordinary PR checks start without a maintainer click.
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
         with:
-          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
@@ -54,9 +54,9 @@ jobs:
           title: Update Kanidm formula
           body: Update the Kanidm CLI formula to the latest stable release.
       - name: Enable auto-merge
-        if: steps.release-pr.outputs.pull-request-operation == 'created' || steps.release-pr.outputs.pull-request-operation == 'updated'
+        if: vars.RELEASE_AUTOMERGE_ENABLED == 'true' && steps.release-pr.outputs.pull-request-number != ''
         env:
           GH_TOKEN: ${{ steps.release-token.outputs.token }}
           PR_NUMBER: ${{ steps.release-pr.outputs.pull-request-number }}
           PR_HEAD: ${{ steps.release-pr.outputs.pull-request-head-sha }}
-        run: gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$PR_HEAD"
+        run: bash .github/scripts/enable-release-automerge.sh

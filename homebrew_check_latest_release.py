@@ -1,10 +1,3 @@
-#!/usr/bin/env -S uv run --script
-#
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["requests"]
-# ///
-
 """homebrew_check_latest_release.py
 This script fetches the latest release tag from the Kanidm GitHub repository
 and updates the Homebrew formula accordingly.

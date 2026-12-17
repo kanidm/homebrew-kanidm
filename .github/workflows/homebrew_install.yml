@@ -9,20 +9,38 @@ permissions:
 
 jobs:
   install:
-    name: Install Kanidm (Homebrew)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    name: Install Kanidm (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Install system build dependencies
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential clang lld
       - name: Build and test the checked-out formula
         run: |
-          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
           brew update
           export HOMEBREW_NO_AUTO_UPDATE=1
           .github/scripts/test-homebrew-install.sh
+
+  required:
+    name: Install Kanidm (Homebrew)
+    if: always()
+    needs: install
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require both platform builds
+        env:
+          INSTALL_RESULT: ${{ needs.install.result }}
+        run: test "$INSTALL_RESULT" = success
