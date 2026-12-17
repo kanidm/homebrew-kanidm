@@ -30,9 +30,9 @@ variable `RELEASE_AUTOMERGE_ENABLED=true`:
 2. Require **Install Kanidm (Homebrew)** and **dependency-review** on the
    default branch, with checks from GitHub Actions. Require branches to be
    up to date and ensure the release App cannot bypass the rules.
-3. Configure the `release-automation` environment and its
-   `RELEASE_APP_CLIENT_ID` and `RELEASE_APP_PRIVATE_KEY` secrets. Scope the App
-   to this repository with Contents and Pull requests write access.
+3. Add `RELEASE_APP_CLIENT_ID` and `RELEASE_APP_PRIVATE_KEY` as repository
+   Actions secrets. Install the App only on this repository, with Contents
+   and Pull requests write access.
 
 The updater waits for GitHub to report both checks as required on the release
 PR before asking for squash auto-merge. If enabling auto-merge fails, the
